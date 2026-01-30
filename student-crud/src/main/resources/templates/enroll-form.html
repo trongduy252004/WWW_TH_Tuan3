@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><title>Enroll Subjects</title></head>
+<body>
+<h2 th:text="'Enroll: ' + ${student.name}"></h2>
+
+<form th:action="@{|/students/${student.id}/enroll|}" method="post">
+    <div th:each="sub : ${allSubjects}">
+        <label>
+            <input type="checkbox" name="subjectIds"
+                   th:value="${sub.id}"
+                   th:checked="${student.subjects.contains(sub)}"/>
+            <span th:text="${sub.code} + ' - ' + ${sub.title}"></span>
+        </label>
+    </div>
+    <br/>
+    <button type="submit">Save Enrollment</button>
+    <a th:href="@{/students}">Back</a>
+</form>
+
+</body>
+</html>

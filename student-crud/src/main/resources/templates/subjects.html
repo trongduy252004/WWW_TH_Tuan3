@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><title>Subjects</title></head>
+<body>
+<h2>Subjects</h2>
+
+<form th:action="@{/subjects}" method="get" style="margin-bottom:12px;">
+    <input type="text" name="q" th:value="${q}" placeholder="Tìm theo mã hoặc tên môn..."/>
+    <button type="submit">Search</button>
+    <a th:href="@{/subjects}">Clear</a>
+</form>
+
+<p><a th:href="@{/subjects/new}">+ Add new subject</a> | <a th:href="@{/students}">Back to Students</a></p>
+
+<table border="1" cellpadding="6" cellspacing="0">
+    <tr><th>Code</th><th>Title</th><th>Action</th></tr>
+    <tr th:each="x : ${subjects}">
+        <td th:text="${x.code}">Code</td>
+        <td th:text="${x.title}">Title</td>
+        <td>
+            <a th:href="@{|/subjects/delete/${x.id}|}" onclick="return confirm('Delete subject?')">Delete</a>
+        </td>
+    </tr>
+</table>
+</body>
+</html>
